@@ -6,6 +6,7 @@ name = "monttu-ukko"
 version = "0.1.0"
 edition = "2024"
 description = "A small self-playing falling-blocks game: Bevy front end over a pure-Rust core"
+license = "MIT"
 
 [dependencies]
 monttu_ukko_core = { path = "core" }

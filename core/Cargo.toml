@@ -3,5 +3,6 @@ name = "monttu_ukko_core"
 version = "0.1.0"
 edition = "2024"
 description = "Rules, board and autopilot for a falling-blocks game. No engine, no graphics."
+license = "MIT"
 
 [dependencies]

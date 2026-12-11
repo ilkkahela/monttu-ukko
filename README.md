@@ -70,3 +70,7 @@ Run the tests with `cargo test --workspace`.
 Since this is a proof of concept, some parts are rough or missing. There is no
 sound, and forcing a falling piece to turn (A/D) is in the core but switched
 off in the front end.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
