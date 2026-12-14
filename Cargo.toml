@@ -10,8 +10,20 @@ license = "MIT"
 
 [dependencies]
 monttu_ukko_core = { path = "core" }
-# Only what a 2D game needs. No "audio" feature: the game has no sound.
-bevy = { version = "0.19.1", default-features = false, features = ["2d"] }
+# Only the Bevy parts the game uses: coloured sprites and 2D meshes, keyboard
+# input and a window. No audio, text, images, gizmos, picking, scenes,
+# gamepads or states, so those features (all part of Bevy's "2d" bundle) stay off.
+bevy = { version = "0.19.1", default-features = false, features = [
+    "std",
+    "async_executor",
+    "multi_threaded",
+    "bevy_asset",
+    "bevy_log",
+    "bevy_sprite_render",
+    "bevy_winit",
+    "x11",
+    "wayland",
+] }
 
 # Bevy is slow in plain debug builds; optimise dependencies even in dev.
 [profile.dev]
@@ -23,3 +35,11 @@ opt-level = 3
 # The autopilot searches thousands of placements per piece.
 [profile.dev.package.monttu_ukko_core]
 opt-level = 3
+
+# Production build: no symbols or debug info, one optimisation unit, and no
+# unwinding tables (a panic ends the game either way).
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+panic = "abort"
